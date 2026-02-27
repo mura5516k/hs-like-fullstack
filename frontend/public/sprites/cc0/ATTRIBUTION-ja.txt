@@ -1,0 +1,6 @@
+﻿このフォルダ内の画像は以下のCC0素材から使用しています。
+
+- 出典: https://github.com/sparklinlabs/superpowers-asset-packs
+- パック: medieval-fantasy
+- ライセンス: CC0 1.0 (Public Domain)
+- 同梱: LICENSE-superpowers-asset-packs.txt

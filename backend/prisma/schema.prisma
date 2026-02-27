@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ItemSlot {
+  WEAPON
+  ARMOR
+  HELMET
+  BOOTS
+  RING
+  AMULET
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  characters Character[]
+}
+
+model Character {
+  id        String   @id @default(cuid())
+  name      String
+  level     Int      @default(1)
+  exp       Int      @default(0)
+  hp        Int      @default(100)
+  maxHp     Int      @default(100)
+  posX      Float    @default(0)
+  posY      Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  inventoryItems InventoryItem[]
+
+  @@index([userId])
+}
+
+model InventoryItem {
+  id         String   @id @default(cuid())
+  name       String
+  slot       ItemSlot
+  rarity     String   @default("common")
+  attack     Int      @default(0)
+  defense    Int      @default(0)
+  quantity   Int      @default(1)
+  isEquipped Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@index([characterId])
+  @@index([characterId, slot])
+}
